@@ -1,41 +1,55 @@
 ﻿
+using BankingDashboard.API.DTOs;
+using BankingDashboard.API.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BankingDashboard.API.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [Route("api/[controller]")]
     public class TransactionsController : ControllerBase
     {
-        [HttpGet]
-        public IActionResult GetTransactions()
+        private readonly ITransactionService _transactionService;
+
+        public TransactionsController(
+            ITransactionService transactionService)
         {
-            var transactions = new[]
-            {
-                new
-                {
-                    Id = 1,
-                    Description = "Salary Deposit",
-                    Amount = 3500.00m,
-                    Type = "Credit"
-                },
-                new
-                {
-                    Id = 2,
-                    Description = "Grocery Shopping",
-                    Amount = 125.50m,
-                    Type = "Debit"
-                },
-                new
-                {
-                    Id = 3,
-                    Description = "Electricity Bill",
-                    Amount = 85.00m,
-                    Type = "Debit"
-                }
-            };
+            _transactionService = transactionService;
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<IReadOnlyList<TransactionDto>>> GetTransactions(
+            CancellationToken cancellationToken)
+        {
+            var transactions = await _transactionService
+                .GetTransactionsAsync(cancellationToken);
 
             return Ok(transactions);
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult<TransactionDto>> GetTransaction(
+            int id, CancellationToken cancellationToken)
+        {
+            var transaction = await _transactionService
+                .GetTransactionByIdAsync(id, cancellationToken);
+
+            if (transaction == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(transaction);
+        }
+
+        [HttpGet("summary")]
+        public async Task<ActionResult<AccountSummaryDto>> GetAccountSummary(
+            CancellationToken cancellationToken)
+        {
+            var summary = await _transactionService
+                .GetAccountSummaryAsync(cancellationToken);
+
+            return Ok(summary);
         }
     }
 }

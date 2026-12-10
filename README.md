@@ -1,6 +1,7 @@
+
 # Banking Dashboard — Full Stack Application
 
-A full-stack banking transaction dashboard built using ASP.NET Core Web API, React, TypeScript, and .NET 8. This portfolio project demonstrates API integration, transaction data display, search functionality, and responsive UI development.
+A full-stack banking transaction dashboard built using ASP.NET Core Web API, .NET 8, React, TypeScript, and SQL Server. The application displays account balances, income, expenses, and transaction history through a responsive user interface.
 
 ## Application Screenshot
 
@@ -10,39 +11,87 @@ A full-stack banking transaction dashboard built using ASP.NET Core Web API, Rea
 
 - Backend: C#, .NET 8, ASP.NET Core Web API
 - Frontend: React, TypeScript, HTML, CSS
-- Development tools: Visual Studio, Vite, Git, GitHub
-- API communication: REST API, Fetch API, JSON
+- Database: SQL Server, T-SQL
+- Data Access: Entity Framework Core, LINQ, Stored Procedures
+- API Documentation and Testing: Swagger
+- Development Tools: Visual Studio, SSMS, Vite, Git, GitHub
+- API Communication: REST API, Fetch API, JSON
 
 ## Features
 
-- Account balance summary card
-- Total income and expenses calculated from transaction data
-- Recent transactions displayed in a table
-- Search transactions by description
+- Account balance, total income, and expense summary
+- Transaction history with search functionality
+- Retrieve individual transactions by ID
+- SQL Server database integration
+- Account summary calculations using a stored procedure
+- Repository and Service design patterns
+- Dependency injection
+- Asynchronous database operations
+- Global exception handling and error logging
+- Application health check endpoint
 - Color-coded credit and debit transactions
 - Responsive layout for desktop and mobile screens
-- React frontend connected to an ASP.NET Core API
+
+## Application Architecture
+
+The backend follows a layered architecture to separate API requests, business logic, and database operations.
+
+React UI → Controller → Service → Repository → SQL Server
 
 ## Project Structure
 
-- `BankingDashboard.API/` — ASP.NET Core backend
-- `banking-dashboard-ui/` — React and TypeScript frontend
-- `BankingDashboard.sln` — Visual Studio solution
+- `BankingDashboard.API/` - ASP.NET Core backend
+- `Controllers/` - REST API endpoints
+- `Services/` - Business logic
+- `Repositories/` - Database operations
+- `Interfaces/` - Service and repository contracts
+- `Models/` - Database entities
+- `DTOs/` - API response models
+- `Data/` - Entity Framework database context
+- `Middleware/` - Global exception handling
+- `Migrations/` - Database schema migrations
+- `Database/` - SQL scripts and stored procedures
+- `banking-dashboard-ui/` - React and TypeScript frontend
+- `BankingDashboard.sln` - Visual Studio solution
 
-## API Endpoint
+## API Endpoints
 
-`GET /api/Transactions`
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/Transactions | Retrieve all transactions |
+| GET | /api/Transactions/{id} | Retrieve a transaction by ID |
+| GET | /api/Transactions/summary | Retrieve account summary |
+| GET | /health | Check application health |
 
-The API returns sample banking transactions in JSON format. All transaction data is fictional and intended for demonstration purposes.
+Swagger UI:
+
+https://localhost:7069/swagger/index.html
+
+## Database Setup
+
+1. Install SQL Server and SQL Server Management Studio.
+2. Configure the BankingConnection connection string for your local SQL Server instance.
+3. Open the solution in Visual Studio.
+4. Open Package Manager Console and select BankingDashboard.API as the default project.
+5. Run `Update-Database` to create the database and tables.
+6. Execute the following scripts from the Database folder in SSMS:
+
+   - `01_SeedTransactions.sql`
+   - `02_GetAccountSummary.sql`
+
+The seed script inserts sample transactions when the Transactions table is empty.
+
+The stored procedure `dbo.usp_GetAccountSummary` calculates total income, total expenses, account balance, and transaction count.
 
 ## Run Locally
 
 ### Backend
 
 1. Install the .NET 8 SDK.
-2. Open `BankingDashboard.sln` in Visual Studio.
-3. Run the `BankingDashboard.API` project using HTTPS.
-4. Verify the API at `https://localhost:7069/api/Transactions`.
+2. Complete the database setup.
+3. Open `BankingDashboard.sln` in Visual Studio.
+4. Run the BankingDashboard.API project using HTTPS.
+5. Open Swagger to test the API endpoints.
 
 ### Frontend
 
@@ -52,15 +101,31 @@ The API returns sample banking transactions in JSON format. All transaction data
 4. Run `npm run dev`.
 5. Open `http://localhost:5173` in your browser.
 
-Keep the backend running while using the frontend. The frontend currently connects to the local API at `https://localhost:7069`. Your local HTTPS development certificate may need to be trusted.
+Keep the backend running while using the frontend. The frontend connects to the local API at `https://localhost:7069`.
+
+The local HTTPS development certificate may need to be trusted.
+
+## API Testing
+
+The transaction APIs were manually tested using Swagger.
+
+- Retrieve all transactions - 200 OK
+- Retrieve an existing transaction - 200 OK
+- Retrieve a nonexistent transaction - 404 Not Found
+- Retrieve account summary - 200 OK
+
+Account summary results were also validated against the SQL Server stored procedure output.
 
 ## Future Improvements
 
-- Add dashboard charts and visual reports
-- Add transaction categories and date filters
-- Add API error-handling improvements
-- Deploy the frontend and backend for a live demonstration
+- Dashboard charts and visual reports
+- Transaction category and date filters
+- Automated unit and integration tests
+- Authentication and authorization
+- Cloud deployment
 
 ## Project Purpose
 
-This is a learning and portfolio project showcasing full-stack application development with .NET and React. It is not connected to a real bank or real customer accounts.
+This is a learning and portfolio project demonstrating full-stack application development, REST API integration, layered architecture, and SQL Server database operations.
+
+All transaction data is fictional. The application is not connected to a real bank or customer accounts.

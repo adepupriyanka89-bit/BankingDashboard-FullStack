@@ -1,14 +1,31 @@
 
+using BankingDashboard.API.Data;
+using BankingDashboard.API.Interfaces;
+using BankingDashboard.API.Repositories;
+using BankingDashboard.API.Services;
+using Microsoft.EntityFrameworkCore;
+using BankingDashboard.API.Middleware;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add controllers
 builder.Services.AddControllers();
-
-// Add Swagger / OpenAPI
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Allow our React application
+var connectionString = builder.Configuration
+    .GetConnectionString("BankingConnection")
+    ?? throw new InvalidOperationException(
+        "Banking database connection string is missing.");
+
+builder.Services.AddDbContext<BankingDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
+builder.Services.AddScoped<ITransactionService, TransactionService>();
+
+builder.Services.AddProblemDetails();
+builder.Services.AddHealthChecks();
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("ReactPolicy", policy =>
@@ -21,7 +38,8 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Enable Swagger in development
+app.UseMiddleware<ExceptionMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -29,12 +47,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-// Enable CORS
 app.UseCors("ReactPolicy");
-
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();
