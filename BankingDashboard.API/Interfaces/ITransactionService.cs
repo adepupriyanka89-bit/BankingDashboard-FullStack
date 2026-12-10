@@ -2,6 +2,7 @@
 
 namespace BankingDashboard.API.Interfaces
 {
+    // Defines the service contract for transaction and account summary operations.
     public interface ITransactionService
     {
         Task<IReadOnlyList<TransactionDto>> GetTransactionsAsync(

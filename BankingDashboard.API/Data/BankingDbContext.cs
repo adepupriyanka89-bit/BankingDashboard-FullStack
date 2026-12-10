@@ -1,5 +1,4 @@
-﻿
-using BankingDashboard.API.Models;
+﻿using BankingDashboard.API.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace BankingDashboard.API.Data
@@ -28,6 +27,7 @@ namespace BankingDashboard.API.Data
                     .IsRequired()
                     .HasMaxLength(250);
 
+                // Maintain two decimal places for financial amounts.
                 entity.Property(t => t.Amount)
                     .HasPrecision(18, 2);
 
@@ -35,10 +35,12 @@ namespace BankingDashboard.API.Data
                     .IsRequired()
                     .HasMaxLength(100);
 
+                // Store transaction types as readable strings instead of enum integers.
                 entity.Property(t => t.Type)
                     .HasConversion<string>()
                     .HasMaxLength(10);
 
+                // Improve query performance for date-based filtering and sorting.
                 entity.HasIndex(t => t.TransactionDate);
             });
         }

@@ -1,5 +1,4 @@
-﻿
-using BankingDashboard.API.DTOs;
+﻿using BankingDashboard.API.DTOs;
 using BankingDashboard.API.Interfaces;
 using BankingDashboard.API.Models;
 
@@ -20,6 +19,7 @@ namespace BankingDashboard.API.Services
             var transactions = await _repository
                 .GetTransactionsAsync(cancellationToken);
 
+            // Display the most recent transactions first.
             return transactions
                 .OrderByDescending(t => t.TransactionDate)
                 .Select(MapToDto)
@@ -36,11 +36,12 @@ namespace BankingDashboard.API.Services
         }
 
         public async Task<AccountSummaryDto> GetAccountSummaryAsync(
-    CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default)
         {
             return await _repository.GetAccountSummaryAsync(cancellationToken);
         }
 
+        // Map entities to DTOs to avoid exposing database models directly.
         private static TransactionDto MapToDto(Transaction transaction)
         {
             return new TransactionDto

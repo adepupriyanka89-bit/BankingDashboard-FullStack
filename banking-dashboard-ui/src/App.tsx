@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import './App.css'
 
@@ -36,6 +35,7 @@ function App() {
     useEffect(() => {
         const loadDashboard = async () => {
             try {
+                // Fetch transactions and account summary concurrently to reduce loading time.
                 const [transactionsResponse, summaryResponse] =
                     await Promise.all([
                         fetch(API_URL),
@@ -64,6 +64,7 @@ function App() {
         loadDashboard()
     }, [])
 
+    // Apply case-insensitive search without modifying the original transaction list.
     const filteredTransactions = transactions.filter(
         (transaction) =>
             transaction.description
@@ -168,6 +169,7 @@ function App() {
                     Enter a transaction description to filter results.
                 </p>
 
+                {/* Announce updated search results to screen reader users. */}
                 <div role="status" aria-live="polite" aria-atomic="true">
                     {!loading && !error && (
                         <p>
@@ -209,6 +211,7 @@ function App() {
                                             </span>
                                         </td>
 
+                                        {/* Use explicit signs to distinguish credits and debits without relying on color alone. */}
                                         <td
                                             className={
                                                 transaction.type === 'Credit'

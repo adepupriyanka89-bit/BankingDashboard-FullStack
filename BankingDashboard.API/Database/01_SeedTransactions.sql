@@ -3,7 +3,8 @@ GO
 
 SET NOCOUNT ON;
 
--- Populate demo transactions for local development.
+-- Seed demo transactions only when the table is empty
+-- to prevent duplicate data when the script is rerun.
 IF NOT EXISTS (SELECT 1 FROM dbo.Transactions)
 BEGIN
     INSERT INTO dbo.Transactions
