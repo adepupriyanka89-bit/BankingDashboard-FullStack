@@ -116,6 +116,45 @@ The transaction APIs were manually tested using Swagger.
 
 Account summary results were also validated against the SQL Server stored procedure output.
 
+
+## Accessibility Testing
+
+The Banking Dashboard was evaluated against WCAG 2.1 AA accessibility criteria using axe DevTools and manual keyboard testing.
+
+### Automated Accessibility Testing
+
+- Testing tool: axe DevTools
+- Accessibility standard: WCAG 2.1 AA
+- Total automated violations: 0
+- Critical issues: 0
+- Serious issues: 0
+- Moderate issues: 0
+- Minor issues: 0
+
+![Accessibility Testing Results](axe-accessibility-results.png)
+
+### Manual Keyboard Testing
+
+- Forward navigation using Tab - Passed
+- Backward navigation using Shift + Tab - Passed
+- Visible keyboard focus indicators - Passed
+- Transaction search functionality - Passed
+- Empty search result validation - Passed
+- Search reset and transaction restoration - Passed
+
+### Accessibility Improvements
+
+- Semantic HTML elements
+- Accessible search field labels
+- Descriptive table column headers
+- Improved color contrast
+- Visible keyboard focus indicators
+- Accessible loading and error messages
+- Responsive dashboard layout
+
+The automated scan detected zero accessibility violations.
+These results do not establish full WCAG 2.1 AA compliance.
+
 ## Future Improvements
 
 - Dashboard charts and visual reports

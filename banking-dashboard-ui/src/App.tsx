@@ -72,64 +72,118 @@ function App() {
     )
 
     return (
-        <div className="dashboard">
-            <h1>Welcome to Banking Dashboard</h1>
-            <p>Your banking information in one place.</p>
+        <main className="dashboard" aria-labelledby="dashboard-title">
 
-            {loading && <p role="status">Loading dashboard...</p>}
+            <header>
+                <h1 id="dashboard-title">
+                    Welcome to Banking Dashboard
+                </h1>
+                <p>Your banking information in one place.</p>
+            </header>
+
+            <div role="status" aria-live="polite">
+                {loading && <p>Loading dashboard...</p>}
+            </div>
 
             {error && <p role="alert">{error}</p>}
 
-            <div className="balance-card">
-                <h3>Total Account Balance</h3>
-                <h2>
+            <section
+                className="balance-card"
+                aria-labelledby="balance-title"
+            >
+                <h2 id="balance-title">Total Account Balance</h2>
+
+                <p className="summary-amount">
                     {summary
                         ? formatCurrency(summary.accountBalance)
-                        : '—'}
-                </h2>
+                        : 'Unavailable'}
+                </p>
+
                 <p>Checking Account</p>
-            </div>
+            </section>
 
             <div className="summary-cards">
-                <div className="income-card">
-                    <h3>Total Income</h3>
-                    <h2>
+
+                <section
+                    className="income-card"
+                    aria-labelledby="income-title"
+                >
+                    <h2 id="income-title">Total Income</h2>
+
+                    <p className="summary-amount">
                         {summary
                             ? formatCurrency(summary.totalIncome)
-                            : '—'}
-                    </h2>
-                    <p>All transactions</p>
-                </div>
+                            : 'Unavailable'}
+                    </p>
 
-                <div className="expense-card">
-                    <h3>Total Expenses</h3>
-                    <h2>
+                    <p>All transactions</p>
+                </section>
+
+                <section
+                    className="expense-card"
+                    aria-labelledby="expense-title"
+                >
+                    <h2 id="expense-title">Total Expenses</h2>
+
+                    <p className="summary-amount">
                         {summary
                             ? formatCurrency(summary.totalExpenses)
-                            : '—'}
-                    </h2>
+                            : 'Unavailable'}
+                    </p>
+
                     <p>All transactions</p>
-                </div>
+                </section>
+
             </div>
 
-            <div className="transactions-section">
-                <h2>Recent Transactions</h2>
+            <section
+                className="transactions-section"
+                aria-labelledby="transactions-title"
+                aria-busy={loading}
+            >
+                <h2 id="transactions-title">
+                    Recent Transactions
+                </h2>
 
                 {summary && (
-                    <p>Total Transactions: {summary.transactionCount}</p>
+                    <p>
+                        Total Transactions: {summary.transactionCount}
+                    </p>
                 )}
 
+                <label htmlFor="transaction-search">
+                    Search transactions
+                </label>
+
                 <input
-                    type="text"
-                    aria-label="Search transactions"
-                    placeholder="Search transactions..."
+                    id="transaction-search"
+                    type="search"
+                    placeholder="Search by description..."
+                    aria-describedby="search-help"
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
                 />
 
+                <p id="search-help" className="search-help">
+                    Enter a transaction description to filter results.
+                </p>
+
+                <div role="status" aria-live="polite" aria-atomic="true">
+                    {!loading && !error && (
+                        <p>
+                            Showing {filteredTransactions.length} of{' '}
+                            {transactions.length} transactions.
+                        </p>
+                    )}
+                </div>
+
                 {!loading && !error && (
                     <>
                         <table>
+                            <caption className="sr-only">
+                                Banking transaction history
+                            </caption>
+
                             <thead>
                                 <tr>
                                     <th scope="col">Description</th>
@@ -142,6 +196,7 @@ function App() {
                                 {filteredTransactions.map((transaction) => (
                                     <tr key={transaction.id}>
                                         <td>{transaction.description}</td>
+
                                         <td>
                                             <span
                                                 className={
@@ -153,6 +208,7 @@ function App() {
                                                 {transaction.type}
                                             </span>
                                         </td>
+
                                         <td
                                             className={
                                                 transaction.type === 'Credit'
@@ -175,8 +231,9 @@ function App() {
                         )}
                     </>
                 )}
-            </div>
-        </div>
+
+            </section>
+        </main>
     )
 }
 

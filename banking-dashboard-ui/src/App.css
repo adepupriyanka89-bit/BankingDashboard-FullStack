@@ -1,6 +1,10 @@
 
 /* Main Dashboard */
 
+* {
+    box-sizing: border-box;
+}
+
 #root {
     width: 100%;
     min-height: 100vh;
@@ -10,13 +14,15 @@ body {
     margin: 0;
     background-color: #f1f5f9;
     font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #0f172a;
 }
 
 .dashboard {
     max-width: 1100px;
     margin: 50px auto;
     padding: 30px;
-    background-color: white;
+    background-color: #ffffff;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
@@ -27,7 +33,7 @@ body {
     }
 
     .dashboard p {
-        color: #64748b;
+        color: #475569;
         font-size: 16px;
     }
 
@@ -42,20 +48,21 @@ body {
     text-align: left;
 }
 
-    .balance-card h3 {
+    .balance-card h2 {
         color: #334155;
         font-size: 18px;
         margin-bottom: 15px;
     }
 
-    .balance-card h2 {
+    .balance-card .summary-amount {
         color: #1d4ed8;
         font-size: 32px;
-        margin-bottom: 10px;
+        font-weight: bold;
+        margin: 10px 0;
     }
 
     .balance-card p {
-        color: #64748b;
+        color: #475569;
         font-size: 14px;
         margin: 0;
     }
@@ -78,18 +85,19 @@ body {
     text-align: left;
 }
 
-    .income-card h3 {
+    .income-card h2 {
         color: #166534;
         font-size: 18px;
     }
 
-    .income-card h2 {
-        color: #15803d;
+    .income-card .summary-amount {
+        color: #166534;
         font-size: 28px;
+        font-weight: bold;
     }
 
     .income-card p {
-        color: #64748b;
+        color: #475569;
         font-size: 14px;
     }
 
@@ -103,18 +111,19 @@ body {
     text-align: left;
 }
 
-    .expense-card h3 {
+    .expense-card h2 {
         color: #991b1b;
         font-size: 18px;
     }
 
-    .expense-card h2 {
-        color: #dc2626;
+    .expense-card .summary-amount {
+        color: #b91c1c;
         font-size: 28px;
+        font-weight: bold;
     }
 
     .expense-card p {
-        color: #64748b;
+        color: #475569;
         font-size: 14px;
     }
 
@@ -144,10 +153,10 @@ body {
 
     .transactions-section th {
         background-color: #f8fafc;
-        color: #475569;
+        color: #334155;
         font-size: 14px;
         padding: 15px;
-        border-bottom: 2px solid #e2e8f0;
+        border-bottom: 2px solid #cbd5e1;
     }
 
     .transactions-section td {
@@ -155,6 +164,7 @@ body {
         font-size: 14px;
         color: #334155;
         border-bottom: 1px solid #e2e8f0;
+        overflow-wrap: anywhere;
     }
 
     .transactions-section tbody tr:hover {
@@ -184,43 +194,89 @@ body {
 }
 
 .transactions-section td.credit-amount {
-    color: #15803d;
+    color: #166534;
     font-weight: bold;
 }
 
 .transactions-section td.debit-amount {
-    color: #dc2626;
+    color: #b91c1c;
     font-weight: bold;
 }
 
-/* Transaction Search Box */
+/* Accessible Transaction Search */
 
-.transactions-section input[type="text"] {
+.transactions-section label {
+    display: block;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.transactions-section input[type="search"] {
     width: 100%;
-    box-sizing: border-box;
     padding: 14px 16px;
-    margin-bottom: 20px;
-    border: 1px solid #cbd5e1;
+    margin-bottom: 8px;
+    border: 1px solid #64748b;
     border-radius: 8px;
     background-color: #ffffff;
     color: #0f172a;
     font-family: Arial, sans-serif;
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.2s ease;
+    font-size: 16px;
 }
 
-    .transactions-section input[type="text"]::placeholder {
-        color: #94a3b8;
+    .transactions-section input[type="search"]::placeholder {
+        color: #64748b;
+        opacity: 1;
     }
 
-    .transactions-section input[type="text"]:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    .transactions-section input[type="search"]:focus {
+        border-color: #1d4ed8;
+        outline: 3px solid #1d4ed8;
+        outline-offset: 2px;
     }
 
-/* Mobile Screen */
+.transactions-section .search-help {
+    color: #475569;
+    font-size: 14px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
 
+/* Keyboard Accessibility */
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+/* Screen Reader Only Content */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Accessible Error Messages */
+
+.dashboard [role="alert"] {
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #b91c1c;
+    padding: 12px;
+    border-radius: 6px;
+}
 
 /* Responsive Dashboard */
 
@@ -247,11 +303,11 @@ body {
 
     .transactions-section {
         padding: 15px;
-        overflow-x: auto;
     }
 
-        .transactions-section table {
-            min-width: 420px;
+        .transactions-section th,
+        .transactions-section td {
+            padding: 10px;
         }
 }
 
@@ -265,17 +321,26 @@ body {
             font-size: 22px;
         }
 
-    .balance-card h2 {
+    .balance-card .summary-amount {
         font-size: 28px;
     }
 
-    .income-card h2,
-    .expense-card h2 {
+    .income-card .summary-amount,
+    .expense-card .summary-amount {
         font-size: 24px;
     }
 
     .transactions-section h2 {
         font-size: 20px;
     }
-}
 
+    .transactions-section th,
+    .transactions-section td {
+        padding: 6px;
+    }
+
+    .credit-label,
+    .debit-label {
+        padding: 4px 6px;
+    }
+}
