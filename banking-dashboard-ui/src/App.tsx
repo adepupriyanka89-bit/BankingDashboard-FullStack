@@ -7,41 +7,62 @@ type Transaction = {
     description: string
     amount: number
     type: string
+    category: string
+    transactionDate: string
 }
+
+type AccountSummary = {
+    accountBalance: number
+    totalIncome: number
+    totalExpenses: number
+    transactionCount: number
+}
+
+const API_URL = 'https://localhost:7069/api/Transactions'
+
+const formatCurrency = (amount: number) =>
+    amount.toLocaleString('en-US', {
+        style: 'currency',
+        currency: 'USD'
+    })
 
 function App() {
     const [searchText, setSearchText] = useState('')
     const [transactions, setTransactions] = useState<Transaction[]>([])
+    const [summary, setSummary] = useState<AccountSummary | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
 
     useEffect(() => {
-        fetch('https://localhost:7069/api/Transactions')
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error('Failed to load transactions')
+        const loadDashboard = async () => {
+            try {
+                const [transactionsResponse, summaryResponse] =
+                    await Promise.all([
+                        fetch(API_URL),
+                        fetch(`${API_URL}/summary`)
+                    ])
+
+                if (!transactionsResponse.ok || !summaryResponse.ok) {
+                    throw new Error('Failed to load dashboard data')
                 }
-                return response.json()
-            })
-            .then((data: Transaction[]) => {
-                setTransactions(data)
-            })
-            .catch(() => {
-                setError('Unable to load transactions from the API.')
-            })
-            .finally(() => {
+
+                const transactionsData: Transaction[] =
+                    await transactionsResponse.json()
+
+                const summaryData: AccountSummary =
+                    await summaryResponse.json()
+
+                setTransactions(transactionsData)
+                setSummary(summaryData)
+            } catch {
+                setError('Unable to load dashboard data from the API.')
+            } finally {
                 setLoading(false)
-            })
+            }
+        }
+
+        loadDashboard()
     }, [])
-
-
-    const totalIncome = transactions
-        .filter((transaction) => transaction.type === 'Credit')
-        .reduce((total, transaction) => total + transaction.amount, 0)
-
-    const totalExpenses = transactions
-        .filter((transaction) => transaction.type === 'Debit')
-        .reduce((total, transaction) => total + transaction.amount, 0)
 
     const filteredTransactions = transactions.filter(
         (transaction) =>
@@ -50,54 +71,70 @@ function App() {
                 .includes(searchText.toLowerCase())
     )
 
-
     return (
         <div className="dashboard">
             <h1>Welcome to Banking Dashboard</h1>
             <p>Your banking information in one place.</p>
 
+            {loading && <p role="status">Loading dashboard...</p>}
+
+            {error && <p role="alert">{error}</p>}
+
             <div className="balance-card">
                 <h3>Total Account Balance</h3>
-                <h2>$12,500.00</h2>
+                <h2>
+                    {summary
+                        ? formatCurrency(summary.accountBalance)
+                        : '—'}
+                </h2>
                 <p>Checking Account</p>
             </div>
 
             <div className="summary-cards">
                 <div className="income-card">
                     <h3>Total Income</h3>
-                    <h2>${totalIncome.toFixed(2)}</h2>
-                    <p>This month</p>
+                    <h2>
+                        {summary
+                            ? formatCurrency(summary.totalIncome)
+                            : '—'}
+                    </h2>
+                    <p>All transactions</p>
                 </div>
 
                 <div className="expense-card">
                     <h3>Total Expenses</h3>
-                    <h2>${totalExpenses.toFixed(2)}</h2>
-                    <p>This month</p>
+                    <h2>
+                        {summary
+                            ? formatCurrency(summary.totalExpenses)
+                            : '—'}
+                    </h2>
+                    <p>All transactions</p>
                 </div>
             </div>
 
             <div className="transactions-section">
                 <h2>Recent Transactions</h2>
 
+                {summary && (
+                    <p>Total Transactions: {summary.transactionCount}</p>
+                )}
+
                 <input
                     type="text"
+                    aria-label="Search transactions"
                     placeholder="Search transactions..."
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
                 />
-
-                {loading && <p>Loading transactions...</p>}
-
-                {error && <p role="alert">{error}</p>}
 
                 {!loading && !error && (
                     <>
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Description</th>
-                                    <th>Type</th>
-                                    <th>Amount</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Amount</th>
                                 </tr>
                             </thead>
 
@@ -123,8 +160,10 @@ function App() {
                                                     : 'debit-amount'
                                             }
                                         >
-                                            {transaction.type === 'Credit' ? '+' : '-'}
-                                            ${transaction.amount.toFixed(2)}
+                                            {transaction.type === 'Credit'
+                                                ? '+'
+                                                : '-'}
+                                            {formatCurrency(transaction.amount)}
                                         </td>
                                     </tr>
                                 ))}
