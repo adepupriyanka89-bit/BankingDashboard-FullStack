@@ -1,6 +1,8 @@
 
 # Banking Dashboard — Full Stack Application
 
+![Banking Dashboard CI](https://github.com/adepupriyanka89-bit/BankingDashboard-FullStack/actions/workflows/ci.yml/badge.svg)
+
 A full-stack banking transaction dashboard built using ASP.NET Core Web API, .NET 8, React, TypeScript, and SQL Server. The application displays account balances, income, expenses, and transaction history through a responsive user interface.
 
 ## Application Screenshot
