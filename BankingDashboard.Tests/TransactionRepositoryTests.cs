@@ -6,6 +6,7 @@ using BankingDashboard.API.Models;
 
 namespace BankingDashboard.Tests
 {
+    [Trait("Category", "Integration")]
     public class TransactionRepositoryTests
     {
         // Use a separate database to isolate integration tests.

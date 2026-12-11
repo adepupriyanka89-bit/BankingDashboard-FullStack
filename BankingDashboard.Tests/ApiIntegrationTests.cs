@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.TestHost;
 
 namespace BankingDashboard.Tests
 {
+    [Trait("Category", "Integration")]
     public class ApiIntegrationTests
     {
         private const string ConnectionString =
