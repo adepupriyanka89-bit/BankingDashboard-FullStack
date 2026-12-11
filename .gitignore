@@ -26,3 +26,15 @@ npm-debug.log*
 # Operating system files
 .DS_Store
 Thumbs.db
+# Test results
+**/TestResults/
+CoverageResults/
+FinalCoverageResults/
+
+# Generated code coverage reports
+CoverageReport/
+FinalCoverageReport/
+coverage.cobertura.xml
+
+# Temporary backup files
+*.tmp

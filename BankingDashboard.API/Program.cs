@@ -78,3 +78,5 @@ app.MapHealthChecks("/health");
 
 // Start the application and listen for incoming requests.
 app.Run();
+// Expose the application entry point for integration testing.
+public partial class Program { }

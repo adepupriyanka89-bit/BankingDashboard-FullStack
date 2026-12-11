@@ -155,6 +155,62 @@ The Banking Dashboard was evaluated against WCAG 2.1 AA accessibility criteria u
 The automated scan detected zero accessibility violations.
 These results do not establish full WCAG 2.1 AA compliance.
 
+## Automated Testing and Code Coverage
+
+The application includes 24 automated tests using xUnit,
+Moq, SQL Server, and ASP.NET Core WebApplicationFactory.
+
+### Test Results
+
+| Testing Component | Passed |
+|-------------------|--------|
+| Transaction Service | 6 |
+| Transactions Controller | 4 |
+| Exception Middleware | 3 |
+| Repository Integration | 6 |
+| API Integration | 5 |
+| Total | 24 |
+
+### Code Coverage
+
+- Overall line coverage: 62.9%
+- Overall branch coverage: 75%
+- Non-migration backend line coverage: 100%
+- Total tests passed: 24
+- Failed tests: 0
+
+Integration tests use a dedicated SQL Server test database
+(BankingDashboardTestDB) to isolate application data.
+Repository tests use transaction rollback to prevent
+persistent changes to test data.
+
+The overall coverage includes EF Core migration files.
+Full branch coverage has not yet been achieved.
+
+### Coverage Report
+
+![Code Coverage Report](code-coverage.png)
+
+### Running Automated Tests
+
+Prerequisites:
+- .NET 8 SDK
+- SQL Server
+- BankingDashboardTestDB with EF Core migrations applied
+- dbo.usp_GetAccountSummary stored procedure
+- Empty test Transactions table
+
+```powershell
+dotnet test BankingDashboard.Tests/BankingDashboard.Tests.csproj
+```
+
+### Generating Code Coverage
+
+```powershell
+dotnet test BankingDashboard.Tests/BankingDashboard.Tests.csproj --collect:"XPlat Code Coverage"
+```
+
+
 ## Future Improvements
 
 - Dashboard charts and visual reports
