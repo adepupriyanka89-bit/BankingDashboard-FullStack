@@ -226,3 +226,31 @@ dotnet test BankingDashboard.Tests/BankingDashboard.Tests.csproj --collect:"XPla
 This is a learning and portfolio project demonstrating full-stack application development, REST API integration, layered architecture, and SQL Server database operations.
 
 All transaction data is fictional. The application is not connected to a real bank or customer accounts.
+
+## SSIS - ETL Pipeline
+
+Implemented a SQL Server Integration Services (SSIS)
+package to import banking transactions from CSV files
+into SQL Server.
+
+### SSIS Execution Screenshot
+
+![SSIS ETL Execution](ssis-execution.png)
+
+### ETL Workflow
+
+- Extract transaction data using Flat File Source.
+- Transform data using Data Conversion.
+- Load records into the TransactionsStaging table
+  using OLE DB Destination.
+- Validate imported records using SQL queries.
+
+### Execution Results
+
+- Records extracted: 4
+- Records transformed: 4
+- Records loaded: 4
+- Execution status: Successful
+
+The package currently loads data into a staging table.
+Repeated execution may insert duplicate records.

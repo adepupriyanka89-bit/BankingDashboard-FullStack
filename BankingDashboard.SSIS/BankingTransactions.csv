@@ -1,0 +1,5 @@
+Description,Amount,Type,Category,TransactionDate
+Salary Deposit,2500.00,Credit,Payroll,2026-12-10
+Grocery Shopping,120.50,Debit,Groceries,2026-12-11
+Electric Bill,85.75,Debit,Utilities,2026-12-12
+Online Refund,45.00,Credit,Refund,2026-12-12

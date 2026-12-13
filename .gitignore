@@ -38,3 +38,10 @@ coverage.cobertura.xml
 
 # Temporary backup files
 *.tmp
+
+# SSRS and SSIS generated files
+*.rptproj.user
+*.dtproj.user
+*.rdl.data
+
+*.rsuser
